@@ -33,7 +33,7 @@ export const resolvers = {
     orders: async (_, __, context) => {
       const session = context.session;
       if (!session || !session.user) {
-        throw new Error("Unauthorized");
+        return [];
       }
 
       if (session.user.role === "ADMIN") {
